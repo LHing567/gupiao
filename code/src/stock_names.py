@@ -1,3 +1,4 @@
+"""映射股票编码到真实代码和名称"""
 import json, pandas as pd
 
 with open('data/code_mapping.json') as f:

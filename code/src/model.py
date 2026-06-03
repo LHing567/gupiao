@@ -1,3 +1,10 @@
+"""
+原始baseline StockTransformer模型
+- PositionalEncoding: 正弦位置编码
+- CrossStockAttention: 股票间交互注意力
+- FeatureAttention: 时序特征注意力聚合
+- StockTransformer: 排序学习主模型
+"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

@@ -1,3 +1,10 @@
+"""
+特征工程与数据集构建工具
+- engineer_features_39: 39个技术指标
+- engineer_features: 158个Alpha特征
+- engineer_features_158plus39: 合并特征(197维)
+- create_ranking_dataset_vectorized: 向量化构建排序样本
+"""
 import pandas as pd
 import numpy as np
 import joblib

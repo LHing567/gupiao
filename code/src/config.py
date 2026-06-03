@@ -1,3 +1,7 @@
+"""
+原始baseline模型配置参数
+- 序列长度、模型超参、训练参数、路径
+"""
 # 配置参数
 sequence_length = 60
 feature_num = '158+39'

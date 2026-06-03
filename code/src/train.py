@@ -1,3 +1,10 @@
+"""
+原始baseline训练脚本
+- 特征工程 + 标签构建
+- WeightedRankingLoss: 组合listwise+pairwise排序损失
+- 多进程数据处理 + 滚动窗口验证
+- 输出best_model.pth + scaler.pkl
+"""
 import pandas as pd
 import numpy as np
 import torch

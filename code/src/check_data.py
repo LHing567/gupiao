@@ -1,3 +1,4 @@
+"""检查训练数据和测试数据的股票代码格式"""
 import pandas as pd
 for name in ['data/train.csv', 'data/test.csv']:
     df = pd.read_csv(name, dtype={'股票代码': str})

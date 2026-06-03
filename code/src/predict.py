@@ -1,3 +1,9 @@
+"""
+原始baseline预测脚本
+- 加载训练好的模型和scaler
+- 对最新交易日全市场股票打分排序
+- 输出Top5等权持仓到output/result.csv
+"""
 import os
 import multiprocessing as mp
 
