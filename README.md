@@ -21,9 +21,78 @@
 
 ---
 
-## 2. 代码结构说明
+## 2. 项目结构总览
 
-### [config.py](config.py)
+```
+THU-BDC2026-main/
+│
+├── README.md                  # 项目说明文档（本文件）
+├── GUIDE.md                   # 详细使用指南
+├── pyproject.toml             # Python项目配置（uv管理）
+├── Dockerfile                 # Docker镜像构建
+├── docker-compose.yml         # Docker编排
+├── train.sh / test.sh         # 训练/预测启动脚本
+├── get_stock_data.py          # Baostock数据下载
+│
+├── code/src/                  # === 核心代码 ===
+│   ├── config.py              # 原始baseline配置
+│   ├── model.py               # StockTransformer模型
+│   ├── utils.py               # 特征工程+数据集构建
+│   ├── train.py               # 原始baseline训练
+│   ├── predict.py             # 原始baseline预测
+│   ├── ensemble_config.py     # 集成学习总配置 ★
+│   ├── ensemble_models.py     # 专家模型集合(10种) ★
+│   ├── ensemble_train.py      # 集成训练（滚动窗口+元调度器）★
+│   ├── ensemble_predict.py    # 集成预测（MC Dropout）★
+│   ├── predict_smart.py       # 智能权重预测
+│   ├── local_predict.py       # 本地V1预测
+│   ├── train_v2.py            # V2训练（激进+布朗+套利）
+│   ├── train_parallel.py      # 并行训练
+│   ├── update_data.py         # 本地数据更新
+│   ├── backtest_may.py        # 5月回测
+│   ├── backtest_v2.py         # V2回测
+│   └── stock_names.py         # 股票名称映射
+│
+├── data/                      # === 数据（不上传Git） ===
+│   ├── train.csv              # 训练数据
+│   ├── test.csv               # 官方测试数据
+│   ├── stock_data.csv         # 全量历史数据
+│   └── hs300_stock_list.csv   # 沪深300成分股
+│
+├── model/                     # === 模型 ===
+│   ├── 60_158+39/             # 原始baseline
+│   └── v1_ensemble/           # V1集成模型 ★ 推荐
+│
+├── output/                    # === 预测输出 ===
+│   ├── result.csv             # 原始baseline预测
+│   ├── result_v1.csv          # V1集成6月预测 ★
+│   └── result2_v1.csv         # V1本地预测
+│
+├── test/                      # === 评分脚本 ===
+│   ├── score_self.py          # 自评脚本
+│   └── test.py                # Docker批量评分
+│
+└── asset/                     # 文档截图
+```
+
+## 3. V1集成模型（推荐使用）
+
+6专家+元调度器，测试集 **+4.73%**，5月回测 **+2.03%**：
+
+| 专家 | 说明 | 验证分数 |
+|------|------|----------|
+| transformer_deep | 6层深度 | 0.77 |
+| transformer_wide | 2层宽512维 | 0.62 |
+| transformer_balanced | 4层均衡 | 0.85 |
+| transformer_attention | 5层高dropout | 0.44 |
+| transformer_lite | 3层轻量 | 0.51 |
+| month_seasonal | 月份季节性 | 0.50 |
+
+使用：`python code/src/local_predict.py`（模型在 `model/v1_ensemble/`）
+
+## 4. 原始baseline代码说明
+
+### [config.py](code/src/config.py)
 统一管理训练与推理参数，包括：
 - 序列长度 `sequence_length`（默认60）；
 - 模型超参数（`d_model`、`nhead`、`num_layers` 等）；
