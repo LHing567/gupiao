@@ -221,7 +221,7 @@ def main():
     os.makedirs(save_dir, exist_ok=True)
     
     start_date = "2024-01-01"
-    end_date = "2026-03-15"
+    end_date = "2026-06-05"
     
     output_path = os.path.join(save_dir, "stock_data.csv")
     
