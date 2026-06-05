@@ -19,3 +19,12 @@ wheels/
 
 *.tar
 
+
+# 实验模型（太大，不提交）
+model/hr/
+
+# 预测输出
+output/*.csv
+
+# 临时
+temp/
